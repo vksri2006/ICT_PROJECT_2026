@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyVerse | Interactive Money &amp; Banking Lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">₹</span>
+      <div>
+        <h1>MoneyVerse</h1>
+        <p class="tagline">Interactive Money &amp; Banking Lab</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#evolution">Evolution</a>
+      <a href="#functions">Functions &amp; Supply</a>
+      <a href="#credit-sim">Credit Creation</a>
+      <a href="#rbi-room">RBI Control Room</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+
+    <div class="nav-controls">
+      <div class="grade-toggle" role="group" aria-label="Grade Mode">
+        <button class="grade-btn active" data-grade="all">All</button>
+        <button class="grade-btn" data-grade="10">Class 10</button>
+        <button class="grade-btn" data-grade="12">Class 12</button>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">NCERT Class 10 &amp; 12 Economics</span>
+      <h2>Understand How Money Moves the Economy</h2>
+      <p>
+        Explore the evolution of currency, simulate commercial bank credit creation,
+        operate the RBI Monetary Policy Control Room, and test your concepts with live visuals.
+      </p>
+      <div class="hero-actions">
+        <a href="#credit-sim" class="btn primary">Launch Credit Simulator</a>
+        <a href="#rbi-room" class="btn secondary">Enter RBI Control Room</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <h3>M1 – M4</h3>
+        <p>Money Supply Measures</p>
+      </div>
+      <div class="stat-card">
+        <h3>1 / LRR</h3>
+        <p>Live Money Multiplier</p>
+      </div>
+      <div class="stat-card">
+        <h3>RBI</h3>
+        <p>Monetary Policy Tools</p>
+      </div>
+      <div class="stat-card">
+        <h3>UPI &amp; e₹</h3>
+        <p>Modern Digital Money</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 1. Evolution of Money -->
+    <section id="evolution" class="section" data-grades="all 10 12">
+      <div class="section-header">
+        <span class="pill">Class 10 &amp; 12</span>
+        <h2>1. Evolution of Money Timeline</h2>
+        <p>Click each era to see how humanity solved the limitations of trade.</p>
+      </div>
+
+      <div class="timeline-track" id="timelineTrack">
+        <button class="timeline-node active" data-era="barter">🌾 Barter</button>
+        <button class="timeline-node" data-era="metallic">🪙 Metallic Coins</button>
+        <button class="timeline-node" data-era="paper">💵 Paper Currency</button>
+        <button class="timeline-node" data-era="bank">🏦 Bank Money</button>
+        <button class="timeline-node" data-era="digital">📱 UPI &amp; e₹ (CBDC)</button>
+      </div>
+
+      <div class="card era-display" id="eraDisplay">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 2. Functions of Money & Money Supply -->
+    <section id="functions" class="section" data-grades="all 10 12">
+      <div class="section-header">
+        <span class="pill">Core Concepts</span>
+        <h2>2. Functions of Money &amp; Money Supply</h2>
+        <p>Click any card to flip it, and explore India's M1–M4 liquidity measures.</p>
+      </div>
+
+      <div class="flip-grid">
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-tag">Primary Function</span>
+              <h3>Medium of Exchange</h3>
+              <p class="hint">Click to flip ↻</p>
+            </div>
+            <div class="flip-back">
+              <p>Eliminates the <strong>Double Coincidence of Wants</strong> by acting as a universally accepted intermediary in buying and selling goods.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-tag">Primary Function</span>
+              <h3>Measure of Value</h3>
+              <p class="hint">Click to flip ↻</p>
+            </div>
+            <div class="flip-back">
+              <p>Provides a common <strong>unit of account</strong> (e.g., Rupees) so prices of all goods and services can be compared easily.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-tag">Secondary Function</span>
+              <h3>Store of Value</h3>
+              <p class="hint">Click to flip ↻</p>
+            </div>
+            <div class="flip-back">
+              <p>Allows purchasing power to be saved for future use without perishing, unlike agricultural goods in a barter economy.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="card-tag">Secondary Function</span>
+              <h3>Standard of Deferred Payments</h3>
+              <p class="hint">Click to flip ↻</p>
+            </div>
+            <div class="flip-back">
+              <p>Enables borrowing, lending, EMIs, and contracts by providing a stable standard for future repayments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M1-M4 Interactive Explorer (Class 12 Highlight) -->
+      <div class="card supply-box" data-grades="all 12">
+        <div class="supply-header">
+          <div>
+            <span class="pill accent">Class 12 Macroeconomics</span>
+            <h3>RBI Measures of Money Supply (M1 – M4)</h3>
+          </div>
+          <div class="supply-tabs">
+            <button class="supply-btn active" data-measure="M1">M1</button>
+            <button class="supply-btn" data-measure="M2">M2</button>
+            <button class="supply-btn" data-measure="M3">M3</button>
+            <button class="supply-btn" data-measure="M4">M4</button>
+          </div>
+        </div>
+        <div class="supply-content" id="supplyContent">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Credit Creation Simulator -->
+    <section id="credit-sim" class="section" data-grades="all 12">
+      <div class="section-header">
+        <span class="pill accent">Class 12 Interactive Lab</span>
+        <h2>3. Commercial Bank Credit Creation Simulator</h2>
+        <p>Adjust the Initial Deposit and Legal Reserve Ratio (LRR) to watch how banks multiply money.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Controls</h3>
+          <div class="control-group">
+            <label for="initialDeposit">
+              Initial Primary Deposit: <strong id="depositVal">₹10,000</strong>
+            </label>
+            <input type="range" id="initialDeposit" min="1000" max="100000" step="1000" value="10000" />
+          </div>
+
+          <div class="control-group">
+            <label for="lrrSlider">
+              Legal Reserve Ratio (LRR): <strong id="lrrVal">20%</strong>
+            </label>
+            <input type="range" id="lrrSlider" min="5" max="50" step="5" value="20" />
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric">
+              <span>Money Multiplier (1/LRR)</span>
+              <strong id="multiplierOut">5.00x</strong>
+            </div>
+            <div class="metric">
+              <span>Total Deposits Created</span>
+              <strong id="totalDepositsOut">₹50,000</strong>
+            </div>
+            <div class="metric">
+              <span>Total Loans Created</span>
+              <strong id="totalLoansOut">₹40,000</strong>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <strong>Formula:</strong> Total Credit = Initial Deposit × (1 / LRR)
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Round-by-Round Expansion</h3>
+          <canvas id="creditChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <h3>Banking System Ledger (First 6 Rounds + Total)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>Deposits (₹)</th>
+              <th>Required Reserves (₹)</th>
+              <th>Loans Advanced (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="creditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. RBI Monetary Policy Control Room -->
+    <section id="rbi-room" class="section" data-grades="all 12">
+      <div class="section-header">
+        <span class="pill accent">Class 12 Central Banking</span>
+        <h2>4. RBI Monetary Policy Control Room</h2>
+        <p>Act as the RBI Governor. Tune policy instruments to stabilize inflation and growth.</p>
+      </div>
+
+      <div class="preset-row">
+        <button class="btn small" data-preset="neutral">⚖️ Balanced Economy</button>
+        <button class="btn small" data-preset="inflation">🔥 Fight High Inflation (Contractionary)</button>
+        <button class="btn small" data-preset="recession">🚀 Boost Growth (Expansionary)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quantitative &amp; Qualitative Instruments</h3>
+
+          <div class="control-group">
+            <label for="repoSlider">Repo Rate: <strong id="repoVal">6.5%</strong></label>
+            <input type="range" id="repoSlider" min="3" max="10" step="0.25" value="6.5" />
+          </div>
+
+          <div class="control-group">
+            <label for="crrSlider">Cash Reserve Ratio (CRR): <strong id="crrVal">4.5%</strong></label>
+            <input type="range" id="crrSlider" min="2" max="10" step="0.5" value="4.5" />
+          </div>
+
+          <div class="control-group">
+            <label for="slrSlider">Statutory Liquidity Ratio (SLR): <strong id="slrVal">18%</strong></label>
+            <input type="range" id="slrSlider" min="10" max="25" step="0.5" value="18" />
+          </div>
+
+          <div class="control-group">
+            <label for="omoSelect">Open Market Operations (OMO):</label>
+            <select id="omoSelect">
+              <option value="neutral">Neutral (No Action)</option>
+              <option value="buy">Buy Govt. Securities (Inject Liquidity)</option>
+              <option value="sell">Sell Govt. Securities (Absorb Liquidity)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card gauge-card">
+          <h3>Live Economy Gauge</h3>
+          <svg viewBox="0 0 260 150" class="economy-gauge" aria-label="Economy Status Gauge">
+            <!-- Gauge Arc -->
+            <path d="M 30 130 A 100 100 0 0 1 95 36" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linecap="round" />
+            <path d="M 102 33 A 100 100 0 0 1 158 33" fill="none" stroke="#10b981" stroke-width="18" />
+            <path d="M 165 36 A 100 100 0 0 1 230 130" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round" />
+            <!-- Needle -->
+            <g id="gaugeNeedle" transform="rotate(0, 130, 130)">
+              <line x1="130" y1="130" x2="130" y2="45" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <circle cx="130" cy="130" r="8" fill="currentColor" />
+            </g>
+            <text x="20" y="148" font-size="11" fill="currentColor">Slowdown</text>
+            <text x="108" y="20" font-size="11" fill="currentColor">Stable</text>
+            <text x="202" y="148" font-size="11" fill="currentColor">Inflation</text>
+          </svg>
+
+          <div class="rbi-status" id="rbiStatus">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Financial Literacy Calculators -->
+    <section id="calculators" class="section" data-grades="all 10 12">
+      <div class="section-header">
+        <span class="pill">Class 10 &amp; Practical Finance</span>
+        <h2>5. Financial Literacy Calculators</h2>
+        <p>Compare Simple vs. Compound Interest and see why Formal Credit beats Informal Credit.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Simple vs Compound Interest -->
+        <div class="card">
+          <h3>Simple vs. Compound Interest</h3>
+          <div class="form-grid">
+            <label>Principal (₹)
+              <input type="number" id="ciPrincipal" value="10000" min="500" step="500" />
+            </label>
+            <label>Annual Rate (%)
+              <input type="number" id="ciRate" value="10" min="1" max="30" step="0.5" />
+            </label>
+            <label>Time (Years)
+              <input type="number" id="ciYears" value="10" min="1" max="30" />
+            </label>
+          </div>
+          <div class="metrics-row compact">
+            <div class="metric">
+              <span>Simple Interest Final</span>
+              <strong id="siTotal">₹20,000</strong>
+            </div>
+            <div class="metric">
+              <span>Compound Interest Final</span>
+              <strong id="ciTotal">₹25,937</strong>
+            </div>
+          </div>
+          <canvas id="interestChart" height="190"></canvas>
+        </div>
+
+        <!-- Formal vs Informal Credit -->
+        <div class="card" data-grades="all 10">
+          <span class="pill">Class 10: Money &amp; Credit</span>
+          <h3>Formal vs. Informal Credit Cost</h3>
+          <div class="form-grid">
+            <label>Loan Amount (₹)
+              <input type="number" id="loanAmt" value="50000" min="1000" step="1000" />
+            </label>
+            <label>Bank Rate (% p.a.)
+              <input type="number" id="formalRate" value="9" min="1" max="20" step="0.5" />
+            </label>
+            <label>Moneylender Rate (% p.a.)
+              <input type="number" id="informalRate" value="36" min="10" max="100" step="1" />
+            </label>
+          </div>
+          <div class="comparison-bars" id="creditComparison">
+            <!-- Populated by JS -->
+          </div>
+          <p class="note">
+            <strong>Takeaway:</strong> Informal lenders charge high interest without RBI supervision,
+            often pushing borrowers into a <em>debt trap</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Case Studies -->
+    <section id="cases" class="section" data-grades="all 10 12">
+      <div class="section-header">
+        <span class="pill">Real-World India</span>
+        <h2>6. Interactive Case Studies</h2>
+        <p>Click a case study to expand key economic takeaways.</p>
+      </div>
+
+      <div class="accordion">
+        <details class="card" open>
+          <summary>🤝 Self-Help Groups (SHGs) for the Rural Poor (Class 10)</summary>
+          <p>
+            SHGs typically pool savings of 15–20 neighborhood members (mostly women). After regular saving,
+            the group becomes eligible for collateral-free bank loans at reasonable interest rates,
+            breaking dependence on local moneylenders and building financial independence.
+          </p>
+        </details>
+
+        <details class="card">
+          <summary>📲 India's UPI Digital Payments Revolution (Class 10 &amp; 12)</summary>
+          <p>
+            Unified Payments Interface (UPI), developed by NPCI, allows instant bank-to-bank transfers
+            via mobile phones with zero merchant fees for small transactions. It increases the velocity
+            of money, reduces cash-handling costs, and brings millions into the formal banking fold.
+          </p>
+        </details>
+
+        <details class="card">
+          <summary>🏛️ How RBI Controlled Post-Pandemic Inflation (Class 12)</summary>
+          <p>
+            When retail inflation breached the RBI's 6% upper tolerance band, the Monetary Policy Committee
+            raised the Repo Rate progressively from 4.0% to 6.5%. Costlier borrowing cooled excess
+            aggregate demand and anchored inflation expectations without derailing long-term growth.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. Knowledge Quiz -->
+    <section id="quiz" class="section" data-grades="all 10 12">
+      <div class="section-header">
+        <span class="pill">Test Yourself</span>
+        <h2>7. MoneyVerse Concept Quiz</h2>
+        <p>Select your grade level and check your understanding with instant explanations.</p>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <div class="quiz-filters">
+            <button class="btn small active" data-quiz-filter="all">All Questions</button>
+            <button class="btn small" data-quiz-filter="10">Class 10</button>
+            <button class="btn small" data-quiz-filter="12">Class 12</button>
+          </div>
+          <div class="score-badge">Score: <strong id="quizScore">0</strong> / <span id="quizTotal">0</span></div>
+        </div>
+
+        <div id="quizContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="quiz-footer">
+          <button id="nextQuestionBtn" class="btn primary" disabled>Next Question →</button>
+          <button id="restartQuizBtn" class="btn secondary hidden">Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>MoneyVerse</strong> — Built for Class 10 &amp; Class 12 Economics Learners.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
